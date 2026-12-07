@@ -29,6 +29,7 @@
   "setting": "Install a project setting from the shared repository.",
   "tdd": "Fix bugs by writing a failing test before changing code.",
   "testing": "Run tests and set up repeatable test checks.",
+  "tickets": "Plan and implement tickets-api todos from their ticket folders.",
   "tools": "Automate browser navigation, interaction, screenshots, and checks.",
   "translations": "Set up translation tooling and refresh stale translations.",
   "validate": "Run the configured checks before committing changes.",

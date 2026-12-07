@@ -61,6 +61,18 @@ that contract.
   the versioned artifact (not only the publish bat — the GitHub gate also runs
   when publish is declined), and sign it in the build so FTP and GitHub ship the
   same signed file (`[PreSigning] enabled = false` then).
+  **A deploy that uploads from git history is not a `publish` bat either.** ftp-sync
+  in git mode uploads the diff up to the pushed HEAD, so it must run after
+  commit/tag/push; as a publish bat it would deploy without the release commit.
+  Leave `publish` out and document the deploy as a manual step after the push.
+- **A `build` bat is always called**, also for projects with no artifact (PHP web
+  apps). Point `build` at an existing gate such as `tools/analyze_code.bat`, and run
+  that bat once first: if it exits non-zero today, every release would abort.
+- **Auto patch bump with split `version.txt` / `build.txt`**: `bump_version_name`
+  only edits a pubspec-style `version: 1.0.0+490` line, and `create` reads the
+  version before any bump bat runs. Bump the patch in the launcher before `create`
+  and restore it after a dry run or a failure that left the build unchanged
+  (ax-suite-contest `tools/release_create.bat` is the example).
 - **The `build` bat must work on a dirty tree** — `create` has already bumped the
   counter and authored notes when it calls it. A build command that refuses
   uncommitted changes (fbs `python build.py release` does, and exits 0 while doing
